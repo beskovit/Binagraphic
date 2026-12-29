@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BiNa Graphic | طراحی حرفه‌ای</title>
+
+<style>
+
+/* تنظیمات اصلی */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --red: #ff1744;
+    --bg: #080808;
+    --card: #151515;
+    --text: #ffffff;
+    --muted: #bbbbbb;
+    --border: #292929;
+}
+
+body.light-mode {
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #555555;
+    --border: #dddddd;
+}
+
+body {
+    font-family: Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* سربرگ */
+header {
+    background: var(--card);
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--red);
+    font-size: 26px;
+    font-weight: bold;
+    direction: ltr;
+    white-space: nowrap;
+}
+
+/* دکمه های سربرگ */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-btn {
+    width: 38px;
+    height: 38px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* منو */
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav a {
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--red);
+}
+
+/* صفحه اصلی */
+.hero {
+    min-height: 450px;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle, #35000d, #080808);
+}
+
+body.light-mode .hero {
+    background: linear-gradient(135deg, #ffffff, #ffe0e7);
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    background: var(--red);
+    color: white;
+    padding: 13px 30px;
+    border-radius: 30px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #ff174477;
+}
+
+/* عنوان بخش ها */
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    color: var(--red);
+    margin-bottom: 40px;
+}
+
+/* خدمات */
+.services {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+.service-container {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 35px 20px;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    border-color: var(--red);
+    transform: translateY(-7px);
+}
+
+.service-card h3 {
+    color: var(--red);
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* نمونه کارها */
+.portfolio {
+    padding: 70px 20px;
+    background: var(--card);
+    text-align: center;
+}
+
+.gallery {
+    max-width: 1000px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.work {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    cursor: pointer;
+    background: var(--bg);
+    padding: 0;
+    width: 100%;
+    font-family: inherit;
+}
+
+.work img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s;
+}
+
+.work:hover img {
+    transform: scale(1.05);
+}
+
+.work-title {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    padding: 20px;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+}
+
+/* نمایش بزرگ تصاویر */
+#imageViewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.94);
+    z-index: 5000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 15px;
+}
+
+#imageViewer.active {
+    display: flex;
+}
+
+#largeImage {
+    max-width: 90%;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 15px;
+    display: block;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: white;
+    background: none;
+    border: none;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.gallery-arrow.prev {
+    right: 10px;
+}
+
+.gallery-arrow.next {
+    left: 10px;
+}
+
+.image-counter {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 15px;
+    direction: ltr;
+}
+
+/* درباره ما */
+.about {
+    padding: 70px 25px;
+    text-align: center;
+}
+
+.about p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--muted);
+}
+
+/* ارتباط با ما */
+.contact {
+    padding: 70px 20px;
+    text-align: center;
+    background: var(--card);
+}
+
+.contact p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.social-links a {
+    padding: 14px 24px;
+    color: white;
+    border-radius: 30px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    transform: translateY(-5px);
+}
+
+.whatsapp {
+    background: #25D366;
+}
+
+.telegram {
+    background: #229ED9;
+}
+
+.instagram {
+    background: linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+}
+
+/* فوتر */
+footer {
+    padding: 30px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--muted);
+    border-top: 2px solid var(--red);
+}
+
+footer span {
+    color: var(--red);
+}
+
+/* موبایل */
+@media(max-width: 700px) {
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+        gap: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    nav.show {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 70px 20px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .work {
+        height: 260px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+    #largeImage {
+        max-width: 85%;
+        max-height: 65vh;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- سربرگ -->
+<header>
+    <div class="header-content">
+
+        <div class="logo">BiNa Graphic</div>
+
+        <div class="header-actions">
+
+            <button class="theme-btn" id="themeToggle"
+            aria-label="تغییر حالت نمایش">☀️</button>
+
+            <button class="menu-btn" id="menuBtn"
+            aria-label="باز کردن منو">☰</button>
+
+        </div>
+
+        <nav id="menu">
+            <a href="#home">خانه</a>
+            <a href="#services">خدمات</a>
+            <a href="#portfolio">نمونه کارها</a>
+            <a href="#about">درباره ما</a>
+            <a href="#contact">ارتباط</a>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- صفحه اصلی -->
+<section class="hero" id="home">
+
+    <h1>
+        به دنیای خلاقیت
+        <span>BiNa Graphic</span>
+        خوش آمدید
+    </h1>
+
+    <p>
+        طراحی حرفه‌ای و خلاقانه برای دیده شدن بهتر کسب‌وکار شما.
+        ما ایده‌های شما را به طرح‌های جذاب تبدیل می‌کنیم.
+    </p>
+
+    <a href="#portfolio" class="main-btn">
+        مشاهده نمونه کارها
+    </a>
+
+</section>
+
+
+<!-- خدمات -->
+<section class="services" id="services">
+
+    <h2 class="section-title">خدمات ما</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <h3>طراحی کارت ویزیت</h3>
+            <p>
+                طراحی کارت ویزیت حرفه‌ای و اختصاصی
+                متناسب با کسب‌وکار شما.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>طراحی پوستر</h3>
+            <p>
+                طراحی پوسترهای تبلیغاتی جذاب
+                برای معرفی خدمات و محصولات.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>طراحی لوگو</h3>
+            <p>
+                طراحی لوگوی اختصاصی برای ساخت
+                هویت بصری برند شما.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>طراحی پست اینستاگرام</h3>
+            <p>
+                طراحی محتوای گرافیکی جذاب
+                برای شبکه‌های اجتماعی.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>طراحی بنر</h3>
+            <p>
+                طراحی بنرهای تبلیغاتی
+                برای معرفی کسب‌وکار شما.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <h3>طراحی اختصاصی</h3>
+            <p>
+                اجرای ایده‌های خاص و سفارش‌های
+                اختصاصی شما.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- نمونه کارها -->
+<section class="portfolio" id="portfolio">
+
+    <h2 class="section-title">نمونه کارهای ما</h2>
+
+    <div class="gallery">
+
+        <button class="work" type="button">
+            <img src="images/01-business-card.png"
+            alt="طراحی کارت ویزیت">
+
+            <div class="work-title">
+                طراحی کارت ویزیت
+            </div>
+        </button>
+
+
+        <button class="work" type="button">
+            <img src="images/02-advertising-poster.png"
+            alt="پوستر تبلیغاتی">
+
+            <div class="work-title">
+                پوستر تبلیغاتی
+            </div>
+        </button>
+
+
+        <button class="work" type="button">
+            <img src="images/03-logo-design.png"
+            alt="طراحی لوگو">
+
+            <div class="work-title">
+                طراحی لوگو
+            </div>
+        </button>
+
+
+        <button class="work" type="button">
+            <img src="images/04-social-media-art.png"
+            alt="طراحی گرافیکی">
+
+            <div class="work-title">
+                طراحی گرافیکی
+            </div>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- نمایش بزرگ تصاویر -->
+<div id="imageViewer">
+
+    <button class="close-viewer" id="closeViewer"
+    aria-label="بستن">×</button>
+
+    <button class="gallery-arrow prev" id="prevImage"
+    aria-label="تصویر قبلی">❮</button>
+
+    <img id="largeImage" src="" alt="نمایش نمونه کار">
+
+    <button class="gallery-arrow next" id="nextImage"
+    aria-label="تصویر بعدی">❯</button>
+
+    <div class="image-counter" id="imageCounter">
+        1 / 4
+    </div>
+
+</div>
+
+
+<!-- درباره ما -->
+<section class="about" id="about">
+
+    <h2 class="section-title">درباره BiNa Graphic</h2>
+
+    <p>
+        BiNa Graphic با هدف ارائه خدمات طراحی گرافیک
+        و خلق آثار خلاقانه فعالیت می‌کند.
+        ما تلاش می‌کنیم با ترکیب هنر و خلاقیت،
+        ایده‌های شما را به بهترین شکل اجرا کنیم.
+    </p>
+
+</section>
+
+
+<!-- ارتباط با ما -->
+<section class="contact" id="contact">
+
+    <h2 class="section-title">ارتباط با ما</h2>
+
+    <p>
+        برای ثبت سفارش و دریافت مشاوره
+        از راه‌های زیر با ما در ارتباط باشید.
+    </p>
+
+    <div class="social-links">
+
+        <a class="whatsapp"
+        href="https://wa.me/989054340644"
+        target="_blank">
+            واتساپ
+        </a>
+
+        <a class="telegram"
+        href="https://t.me/MeysamGraphic"
+        target="_blank">
+            تلگرام
+        </a>
+
+        <a class="instagram"
+        href="https://www.instagram.com/bina.graphic/"
+        target="_blank">
+            اینستاگرام
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- فوتر -->
+<footer>
+
+    <p>
+        طراحی شده با ❤️ توسط
+        <span>BiNa Graphic</span>
+    </p>
+
+    <p>
+        تمامی حقوق محفوظ است.
+    </p>
+
+</footer>
+
+
+<script>
+
+/* ==========================
+   تغییر حالت روشن و تاریک
+========================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function updateThemeButton() {
+
+    const isLight =
+        document.body.classList.contains("light-mode");
+
+    themeToggle.textContent = isLight ? "🌙" : "☀️";
+
+}
+
+try {
+
+    const savedTheme = localStorage.getItem("siteTheme");
+
+    if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+    }
+
+} catch (error) {
+    console.log("ذخیره تم در دسترس نیست");
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", function() {
+
+    document.body.classList.toggle("light-mode");
+
+    const theme =
+        document.body.classList.contains("light-mode")
+        ? "light"
+        : "dark";
+
+    try {
+        localStorage.setItem("siteTheme", theme);
+    } catch (error) {
+        console.log("ذخیره تم انجام نشد");
+    }
+
+    updateThemeButton();
+
+});
+
+
+/* ==========================
+   منوی موبایل
+========================== */
+
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+
+menuBtn.addEventListener("click", function() {
+
+    menu.classList.toggle("show");
+
+    menuBtn.textContent =
+        menu.classList.contains("show") ? "×" : "☰";
+
+});
+
+document.querySelectorAll("#menu a").forEach(function(link) {
+
+    link.addEventListener("click", function() {
+
+        menu.classList.remove("show");
+        menuBtn.textContent = "☰";
+
+    });
+
+});
+
+
+/* ==========================
+   گالری تصاویر
+========================== */
+
+const galleryImages =
+    document.querySelectorAll(".work img");
+
+const imageViewer =
+    document.getElementById("imageViewer");
+
+const largeImage =
+    document.getElementById("largeImage");
+
+const imageCounter =
+    document.getElementById("imageCounter");
+
+let currentImageIndex = 0;
+
+
+/* باز کردن تصویر */
+
+function openImage(index) {
+
+    currentImageIndex = index;
+
+    showCurrentImage();
+
+    imageViewer.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* نمایش تصویر فعلی */
+
+function showCurrentImage() {
+
+    const selectedImage =
+        galleryImages[currentImageIndex];
+
+    largeImage.src = selectedImage.src;
+
+    largeImage.alt = selectedImage.alt;
+
+    imageCounter.textContent =
+        (currentImageIndex + 1) +
+        " / " +
+        galleryImages.length;
+
+}
+
+
+/* تصویر بعدی و قبلی */
+
+function changeImage(direction) {
+
+    currentImageIndex += direction;
+
+    if (currentImageIndex >= galleryImages.length) {
+        currentImageIndex = 0;
+    }
+
+    if (currentImageIndex < 0) {
+        currentImageIndex = galleryImages.length - 1;
+    }
+
+    showCurrentImage();
+
+}
+
+
+/* بستن نمایشگر */
+
+function closeImage() {
+
+    imageViewer.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+}
+
+
+/* کلیک روی تصاویر گالری */
+
+galleryImages.forEach(function(img, index) {
+
+    img.parentElement.addEventListener("click", function() {
+
+        openImage(index);
+
+    });
+
+});
+
+
+/* دکمه های نمایشگر */
+
+document.getElementById("closeViewer")
+.addEventListener("click", closeImage);
+
+document.getElementById("prevImage")
+.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+    changeImage(-1);
+
+});
+
+document.getElementById("nextImage")
+.addEventListener("click", function(event) {
+
+    event.stopPropagation();
+    changeImage(1);
+
+});
+
+
+/* بستن با کلیک روی فضای تیره */
+
+imageViewer.addEventListener("click", function(event) {
+
+    if (event.target === imageViewer) {
+        closeImage();
+    }
+
+});
+
+
+/* بستن با دکمه Escape و حرکت با کیبورد */
+
+document.addEventListener("keydown", function(event) {
+
+    if (!imageViewer.classList.contains("active")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        changeImage(1);
+    }
+
+    if (event.key === "ArrowRight") {
+        changeImage(-1);
+    }
+
+});
+
+
+/* حرکت انگشت روی موبایل */
+
+let touchStartX = 0;
+
+imageViewer.addEventListener("touchstart", function(event) {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+
+imageViewer.addEventListener("touchend", function(event) {
+
+    const touchEndX =
+        event.changedTouches[0].screenX;
+
+    const difference =
+        touchEndX - touchStartX;
+
+    if (Math.abs(difference) > 50) {
+
+        if (difference > 0) {
+            changeImage(-1);
+        } else {
+            changeImage(1);
+        }
+
+    }
+
+}, { passive: true });
+
+
+</script>
+
+</body>
+</html>
